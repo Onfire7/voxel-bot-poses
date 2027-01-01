@@ -1,0 +1,24 @@
+{
+  "name": "voxel-bot-poses",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DiceBear's Voxel Bot avatar style with poses, waving, cheering and things to hold.",
+  "license": "CC0-1.0",
+  "type": "module",
+  "exports": {
+    ".": "./dist/voxel-bot-poses.json",
+    "./voxel-bot-poses.json": "./dist/voxel-bot-poses.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "node scripts/build.js",
+    "preview": "node scripts/preview.js",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "@dicebear/core": "^11.2.1",
+    "@dicebear/styles": "^11.2.1"
+  }
+}
