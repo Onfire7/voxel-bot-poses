@@ -17,7 +17,7 @@ const SEATED = ['sitting', 'chair'];
 
 const TORSO_BOTTOM = 106.1;
 /** How far the body sinks when sitting on the floor. */
-const SIT = 9;
+const SIT = 8;
 /** Left edges of the legs, and how much further out the feet start. */
 const LEGS = [44.5, 64.5];
 const FEET = [36, 61];
@@ -36,8 +36,9 @@ const ahead = (floor) => (x, w, h, depth, distance, lift = 0) =>
 const sittingLegs = () => {
   const at = ahead(TORSO_BOTTOM);
   return LEGS.flatMap((x, i) => [
-    ...at(x, 10, 8, 8, 8),
-    ...at(FEET[i] + 2.5, 20, 11, 5, 13),
+    ...at(x, 10, 8, 10, 10),
+    // Low enough to leave the legs in sight.
+    ...at(FEET[i] + 2.5, 20, 8.5, 5, 15),
   ]);
 };
 
@@ -48,8 +49,9 @@ const SEAT = CHAIR_FLOOR - TORSO_BOTTOM;
 const chairLegs = () => {
   const at = ahead(CHAIR_FLOOR);
   return LEGS.flatMap((x, i) => [
-    ...at(x, 10, SEAT - 4, 6, 8, 4),
+    // The shins stand on the feet, so they are drawn over them.
     ...at(FEET[i] + 2.5, 20, 5, 8.5, 9.5),
+    ...at(x, 10, SEAT - 5, 6, 8, 5),
     ...at(x, 10, 8, 8, 8, SEAT),
   ]);
 };
@@ -190,7 +192,7 @@ export function withPoses(definition) {
   const drawings = {
     standing: [ground, ...hopping('standing', figure)],
     sitting: [
-      shadow('M24 126.5h47L97 105.7H50z'),
+      shadow('M21 127h49L96 106.2H47z'),
       ...hopping('sitting', [translated([0, SIT], [hips(), body])]),
     ],
     chair: [
