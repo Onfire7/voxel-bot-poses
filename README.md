@@ -37,6 +37,8 @@ Without these options, avatars stand with their arms down, and every seed looks 
 Pass one variant, or several to let the seed choose, as in `poseVariant: ['standing', 'sitting']`.
 
 - Pose and arms can be combined freely.
+- Settings can be shared with the related styles: bots do not lie down or drink from cups, so `lying` draws them
+  `sitting` and `cup` gives them the `oilCan`.
 - Left and right are the avatar's own, so `leftUp` raises the hand on the right of the image.
 - `chairProbability: 0` leaves out the chair, to put the avatar on a seat of your own. The feet are where they are
   when standing.

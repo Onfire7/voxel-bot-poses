@@ -109,3 +109,21 @@ for (const pose of poses) {
     }
   });
 }
+
+test('names of the related styles fall back to what bots can do', () => {
+  const same = (shared, own) => {
+    for (const armsVariant of armsVariants) {
+      for (let i = 0; i < 10; i++) {
+        const options = { seed: `seed-${i}`, armsVariant };
+        assert.deepEqual(
+          draw(svg(after, { ...options, ...shared })), draw(svg(after, { ...options, ...own })));
+      }
+    }
+  };
+  same({ poseVariant: 'lying' }, { poseVariant: 'sitting' });
+  same({ itemVariant: 'cup' }, { itemVariant: 'oilCan' });
+  for (let i = 0; i < 300; i++) {
+    const options = { seed: `seed-${i}`, armsVariant: 'holding' };
+    assert.notEqual(new Avatar(after, options).toJSON().options.itemVariant, 'cup');
+  }
+});

@@ -14,6 +14,12 @@ import { box, component, group } from './voxel.js';
 /** The first pose is the default. */
 const POSES = ['standing', 'sitting', 'chair'];
 const SEATED = ['sitting', 'chair'];
+/**
+ * Names that only the related styles have, and what bots do instead. DiceBear
+ * ignores unknown names, so settings shared with those styles would otherwise
+ * draw nothing at all.
+ */
+const FALLBACKS = { pose: { lying: 'sitting' }, item: { cup: 'oilCan' } };
 
 const TORSO_BOTTOM = 106.1;
 /** How far the body sinks when sitting on the floor. */
@@ -212,11 +218,18 @@ export function withPoses(definition) {
     Object.fromEntries(Object.entries(variants).map(([name, variant], i) =>
       [name, { weight: i === 0 ? 1 : 0, ...variant }]));
 
+  /** Adds the fallbacks, which are never picked unless they are asked for. */
+  const withFallbacks = (owner, variants) => ({
+    ...variants,
+    ...Object.fromEntries(Object.entries(FALLBACKS[owner]).map(([name, instead]) =>
+      [name, { ...variants[instead], weight: 0 }])),
+  });
+
   Object.assign(components, parts.components(size), {
     pose: {
       ...size,
-      variants: onRequest(variantsOf('pose',
-        Object.fromEntries(POSES.map((pose) => [pose, drawings[pose]])))),
+      variants: withFallbacks('pose', onRequest(variantsOf('pose',
+        Object.fromEntries(POSES.map((pose) => [pose, drawings[pose]]))))),
     },
     // Draws nothing, as the arms are spread over two layers.
     arms: {
@@ -226,8 +239,8 @@ export function withPoses(definition) {
     },
     item: {
       ...size,
-      variants: variantsOf('item',
-        Object.fromEntries(Object.entries(ITEMS).map(([name, draw]) => [name, draw()]))),
+      variants: withFallbacks('item', variantsOf('item',
+        Object.fromEntries(Object.entries(ITEMS).map(([name, draw]) => [name, draw()])))),
     },
     chair: { ...size, variants: variantsOf('chair', chairs()) },
   });
